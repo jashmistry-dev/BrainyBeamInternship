@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+{% block title %}Password Reset{% endblock %}
+
+{% block content %}
+
+<section class="intro-section">
+    <div class="container intro-content">
+
+        <h1>Reset Password</h1>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if error %}
+                <p style="color:red">{{ error }}</p>
+            {% endif %}
+
+            {% if success %}
+                <p style="color:green">{{ success }}</p>
+            {% endif %}
+
+            <label>Enter Username:</label>
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Enter your username"
+                required
+            >
+
+            <input class="btn btn-success" type="submit" value="Submit">
+
+        </form>
+
+        <a class="btn btn-primary" href="{% url 'login' %}">Back to Login</a>
+
+    </div>
+</section>
+
+
+
+    <style>
+        form {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+form input:not([type="submit"]) {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 4px rgba(13, 110, 253, 0.3);
+}
+
+.intro-section {
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.intro-content {
+  max-width: 700px;
+}
+
+.intro-content h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  color: #111827;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.intro-content p {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+    </style>
+{% endblock %}

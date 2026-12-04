@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %} About us Page {% endblock %}
+
+{% block content %}
+ 
+<section id="intro" class="intro-section">
+    <div class="container intro-content">
+          <h1>Welcome to Login page</h1>
+          <form method="post">
+          {% if error %}
+                 <p style="color:red">{{ error }}</p>
+             {% endif %}
+         
+             {% if success %}
+                 <p style="color:green">{{ success }}</p>
+             {% endif %}
+          {% csrf_token %}
+
+          {% if error %}
+              <p style="color:red">{{ error }}</p>
+          {% endif %}
+
+          <label>Email:</label>
+          <input type="email" name="email" required>
+
+          <label>Password:</label>
+          <input type="password" name="password" required>
+         <span>New here? Create an account</span>
+          <a href="{% url 'register' %}">Register</a>
+<br>
+         <input class="btn btn-primary" type="submit" value="Login">
+        </form>
+      </div>
+
+       
+      </section>
+
+    <style>
+        form {
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+form input:not([type="submit"]) {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 16px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #0d6efd;
+    box-shadow: 0 0 4px rgba(13, 110, 253, 0.3);
+}
+
+.intro-section {
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.intro-content {
+  max-width: 700px;
+}
+
+.intro-content h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  color: #111827;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.intro-content p {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+    </style>
+{% endblock %}
