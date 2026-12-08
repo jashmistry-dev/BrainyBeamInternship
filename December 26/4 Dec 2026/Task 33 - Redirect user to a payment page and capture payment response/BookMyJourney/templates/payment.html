@@ -1,0 +1,180 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Complete Payment{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 text-center">
+    <h2>Complete Your Payment</h2>
+
+    <h4>{{ package.name }}</h4>
+
+    <p>Guests: {{ booking.guests }}</p>
+    <p>Price per guest: ₹{{ package.price }}</p>
+
+    <button id="rzp-button"
+            class="btn btn-primary">
+        Pay Now
+    </button>
+
+    <p id="payment-status" class="mt-3"></p>
+</div>
+
+<!-- Hidden form to send payment response to Django -->
+<form id="verification-form"
+      method="POST"
+      action="{% url 'verify_payment' booking.id %}">
+
+    {% csrf_token %}
+
+    <input type="hidden" name="razorpay_payment_id">
+    <input type="hidden" name="razorpay_order_id">
+    <input type="hidden" name="razorpay_signature">
+
+</form>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+    let paymentFailed = false;
+    var options = {
+        "key": "{{ razorpay_key_id }}",
+        "amount": "{{ razorpay_amount }}",
+        "currency": "{{ razorpay_currency }}",
+        "name": "BookMyJourney",
+        "description": "Tour Booking - {{ package.name|escapejs }}",
+        "order_id": "{{ razorpay_order_id }}",
+
+        "handler": function (response) {
+
+            var form = document.getElementById(
+                "verification-form"
+            );
+
+            form.elements[
+                "razorpay_payment_id"
+            ].value = response.razorpay_payment_id;
+
+            form.elements[
+                "razorpay_order_id"
+            ].value = response.razorpay_order_id;
+
+            form.elements[
+                "razorpay_signature"
+            ].value = response.razorpay_signature;
+
+            form.submit();
+        },
+
+        "theme": {
+            "color": "#0d6efd"
+        },
+
+        "modal": {
+            "ondismiss": function () {
+                if (!paymentFailed) {
+                    document.getElementById('payment-status').innerText =
+                        "Payment cancelled. Your booking remains pending.";
+                }
+            }
+        }
+    };
+
+    var rzp = new Razorpay(options);
+
+    document.getElementById("rzp-button").onclick =
+        function (e) {
+            rzp.open();
+            e.preventDefault();
+        };
+
+   rzp.on('payment.failed', function(response) {
+    paymentFailed = true;
+
+    const e = response.error || {};
+
+    const details = {
+        code: e.code,
+        description: e.description,
+        source: e.source,
+        step: e.step,
+        reason: e.reason,
+        metadata: e.metadata
+    };
+
+    document.getElementById('payment-status').innerText =
+        JSON.stringify(details, null, 2);
+
+    console.log("FULL RAZORPAY ERROR:", details);
+});
+</script>
+
+
+
+
+
+
+
+
+
+<style>
+    #payment-status {
+    white-space: pre-line;
+    color: red;
+}
+
+#payment-status {
+    white-space: pre-wrap;
+    text-align: left;
+}
+    form {
+        max-width: 400px;
+        margin: 0 auto;
+        text-align: left;
+    }
+    
+    form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+    
+    form input:not([type="submit"]) {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 16px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        box-sizing: border-box;
+    }
+    
+    form input:focus {
+        outline: none;
+        border-color: #0d6efd;
+        box-shadow: 0 0 4px rgba(13, 110, 253, 0.3);
+    }
+    
+    .intro-section {
+        padding: 6rem 0;
+        text-align: center;
+    }
+    
+    .intro-content {
+        max-width: 700px;
+    }
+    
+    .intro-content h1 {
+        font-size: clamp(2rem, 5vw, 3.25rem);
+        color: #111827;
+        margin-bottom: 1rem;
+        line-height: 1.2;
+    }
+    
+    .intro-content p {
+        font-size: 1.125rem;
+        margin-bottom: 2rem;
+    }
+    
+    </style>
+    {% endblock %}

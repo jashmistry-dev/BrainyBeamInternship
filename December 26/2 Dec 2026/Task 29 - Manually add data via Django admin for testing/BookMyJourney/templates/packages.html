@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %} Packages Page {% endblock %}
+
+{% block content %}
+ 
+
+<section id="intro" class="intro-section">
+    <div class="container intro-content">
+          <h1>Welcome to Packages page</h1>
+          <div class="container">
+
+            <div class="container serach">
+                  <form method="GET" action="{% url 'packages' %}">
+                    <input
+                        type="text"
+                        name="location"
+                        placeholder="Search by location..."
+                        value="{{ search }}"
+                    >
+
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </form>
+            </div>
+
+              {% for package in packages %}
+          <h3>{{ package.name }}</h3>
+          <p>{{ package.location }}</p>
+          <p>{{ package.description }}</p>
+
+          {% if package.image %}
+              <img src="{{ package.image.url }}" width="200">
+          {% endif %}
+            <a href="{% url 'package_detail' package.id %}">
+                View Details
+            </a>
+            <br> -------------------------------------------------------
+      {% empty %}
+          <p>No packages available.</p>
+      {% endfor %}
+      </div>
+        
+      </div>
+    </section>
+
+    <style>
+       
+.intro-section {
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.intro-content {
+  max-width: 700px;
+}
+
+.intro-content h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  color: #111827;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.intro-content p {
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+    </style>
+
+
+{% endblock %}
