@@ -1,0 +1,18 @@
+{
+  "name": "topclosetvault",
+  "version": "1.0.0",
+  "description": "This is my internship project Top Closet Vault",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:css": "tailwindcss -i ./web/shared-ui/input.css -o ./web/shared-ui/output.css",
+    "watch:css": "tailwindcss -i ./web/shared-ui/input.css -o ./web/shared-ui/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

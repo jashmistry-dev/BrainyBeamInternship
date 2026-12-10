@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Luxury Collection | TopClosetVault</title>
+
+    <link rel="stylesheet"
+          href="../shared-ui/output.css">
+</head>
+
+<body class="bg-stone-50 text-slate-900">
+
+<header class="bg-brand text-white p-6">
+    <h1 class="text-2xl font-semibold tracking-widest">
+        TOPCLOSETVAULT
+    </h1>
+</header>
+
+<main class="mx-auto max-w-7xl px-6 py-12">
+
+    <h1 class="text-4xl font-semibold">
+        The Collection
+    </h1>
+
+    <p class="mt-3 text-slate-600">
+        Discover authenticated pre-loved designer pieces.
+    </p>
+    <!-- Brand Filters -->
+<section class="mt-10">
+
+    <h2 class="text-lg font-semibold mb-4">
+        Shop by Designer
+    </h2>
+
+    <div class="flex flex-wrap gap-3">
+
+        <button data-brand-filter="all"
+            class="rounded-full bg-brand text-white px-6 py-2">
+            All
+        </button>
+
+        <button data-brand-filter="Chanel"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Chanel
+        </button>
+
+        <button data-brand-filter="LV"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            LV
+        </button>
+
+        <button data-brand-filter="Hermès"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Hermès
+        </button>
+
+        <button data-brand-filter="Gucci"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Gucci
+        </button>
+
+    </div>
+
+</section>
+<!-- Category Filters -->
+<section class="mt-8">
+
+    <h2 class="text-lg font-semibold mb-4">
+        Shop by Category
+    </h2>
+
+    <div class="flex flex-wrap gap-3">
+
+        <button data-category-filter="all"
+            class="rounded-full bg-brand text-white px-6 py-2">
+            All
+        </button>
+
+        <button data-category-filter="Handbags"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Handbags
+        </button>
+
+        <button data-category-filter="Apparel"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Apparel
+        </button>
+
+        <button data-category-filter="Watches"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Watches
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Condition Filters -->
+<section class="mt-8">
+
+    <h2 class="text-lg font-semibold mb-4">
+        Product Condition
+    </h2>
+
+    <div class="flex flex-wrap gap-3">
+        <button data-condition-filter="all"
+            class="rounded-full bg-brand text-white px-6 py-2">
+            All
+        </button>   
+        <button data-condition-filter="Pristine"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Pristine
+        </button>
+
+        <button data-condition-filter="Excellent"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Excellent
+        </button>
+
+        <button data-condition-filter="Very Good"
+            class="rounded-full border border-brand px-6 py-2 hover:bg-brand hover:text-white">
+            Very Good
+        </button>
+
+    </div>
+
+</section>
+    <!-- Filters will be added here -->
+
+    <!-- Price Range Filter -->
+<section class="mt-8">
+
+    <h2 class="text-lg font-semibold mb-4">
+        Filter by Price (€)
+    </h2>
+
+    <div class="max-w-xl space-y-5">
+
+        <!-- Minimum Price -->
+        <div>
+            <label for="min-price"
+                class="block mb-2 font-medium">
+                Minimum Price:
+                €<span id="min-price-value">0</span>
+            </label>
+
+            <input
+                type="range"
+                id="min-price"
+                min="0"
+                max="5000"
+                step="50"
+                value="0"
+                class="w-full accent-brand"
+            >
+        </div>
+
+        <!-- Maximum Price -->
+        <div>
+            <label for="max-price"
+                class="block mb-2 font-medium">
+                Maximum Price:
+                €<span id="max-price-value">5000</span>
+            </label>
+
+            <input
+                type="range"
+                id="max-price"
+                min="0"
+                max="5000"
+                step="50"
+                value="5000"
+                class="w-full accent-brand"
+            >
+        </div>
+
+    </div>
+
+</section>
+
+
+    <!-- Product grid will be added here -->
+
+<!-- Product Catalog -->
+<section id="product-grid" class="mt-12">
+
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="text-2xl font-semibold">
+            Our Collection
+        </h2>
+
+        <p class="text-sm text-slate-500">
+            <span id="product-count">6</span> Products
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Product 1 -->
+        <article class="product-card"
+            data-brand="Chanel"
+            data-category="Handbags"
+            data-condition="Pristine"
+            data-price="2450">
+
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80"
+                class="w-full h-72 object-cover rounded-lg"
+                alt="Sample luxury handbag">
+
+            <p class="mt-4 text-sm text-brand">CHANEL</p>
+            <h3 class="font-semibold mt-1">Classic Flap Bag</h3>
+            <p class="text-sm text-slate-500">Condition: Pristine</p>
+            <p class="font-semibold mt-2">€2,450</p>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card"
+            data-brand="LV"
+            data-category="Handbags"
+            data-condition="Excellent"
+            data-price="1150">
+
+            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+                class="w-full h-72 object-cover rounded-lg"
+                alt="Sample designer handbag">
+
+            <p class="mt-4 text-sm text-brand">LOUIS VUITTON</p>
+            <h3 class="font-semibold mt-1">Designer Tote Bag</h3>
+            <p class="text-sm text-slate-500">Condition: Excellent</p>
+            <p class="font-semibold mt-2">€1,150</p>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card"
+            data-brand="Hermès"
+            data-category="Apparel"
+            data-condition="Very Good"
+            data-price="390">
+
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=800&q=80"
+                class="w-full h-72 object-cover rounded-lg"
+                alt="Sample luxury apparel">
+
+            <p class="mt-4 text-sm text-brand">HERMÈS</p>
+            <h3 class="font-semibold mt-1">Luxury Apparel</h3>
+            <p class="text-sm text-slate-500">Condition: Very Good</p>
+            <p class="font-semibold mt-2">€390</p>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card"
+            data-brand="Gucci"
+            data-category="Apparel"
+            data-condition="Excellent"
+            data-price="1250">
+
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80"
+                class="w-full h-72 object-cover rounded-lg"
+                alt="Sample fashion apparel">
+
+            <p class="mt-4 text-sm text-brand">GUCCI</p>
+            <h3 class="font-semibold mt-1">Designer Fashion Piece</h3>
+            <p class="text-sm text-slate-500">Condition: Excellent</p>
+            <p class="font-semibold mt-2">€1,250</p>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="product-card"
+            data-brand="Chanel"
+            data-category="Watches"
+            data-condition="Pristine"
+            data-price="3900">
+
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80"
+                class="w-full h-72 object-cover rounded-lg"
+                alt="Sample luxury watch">
+
+            <p class="mt-4 text-sm text-brand">CHANEL</p>
+            <h3 class="font-semibold mt-1">Luxury Designer Watch</h3>
+            <p class="text-sm text-slate-500">Condition: Pristine</p>
+            <p class="font-semibold mt-2">€3,900</p>
+        </article>
+
+        <!-- Product 6 -->
+        <article class="product-card"
+            data-brand="Hermès"
+            data-category="Watches"
+            data-condition="Very Good"
+            data-price="2800">
+
+            <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80"
+                class="w-full h-72 object-cover rounded-lg"
+                alt="Sample designer watch">
+
+            <p class="mt-4 text-sm text-brand">HERMÈS</p>
+            <h3 class="font-semibold mt-1">Classic Luxury Watch</h3>
+            <p class="text-sm text-slate-500">Condition: Very Good</p>
+            <p class="font-semibold mt-2">€2,800</p>
+        </article>
+
+    </div>
+</section>
+
+</main>
+<script src="../shared-ui/catalog.js" defer></script>
+</body>
+</html>
