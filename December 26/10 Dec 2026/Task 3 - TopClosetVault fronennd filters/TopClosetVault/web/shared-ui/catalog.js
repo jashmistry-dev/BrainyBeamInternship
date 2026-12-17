@@ -120,3 +120,14 @@ updateButtons(categoryButtons, selectedCategory, "categoryFilter");
 updateButtons(conditionButtons, selectedCondition, "conditionFilter");
 
 updatePrices({ target: minSlider });
+
+// Responsive filter panel
+const filterPanel = document.getElementById(
+    "catalog-filter-panel"
+);
+
+if (filterPanel) {
+    filterPanel.open = window.matchMedia(
+        "(min-width: 1024px)"
+    ).matches;
+}
