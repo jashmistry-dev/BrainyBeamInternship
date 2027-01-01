@@ -4,10 +4,8 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security
-SECRET_KEY = os.environ.get(
-    "DJANGO_SECRET_KEY",
-    "django-insecure-local-development-key-change-before-deployment"
-)
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
+
 DEBUG = True
 ALLOWED_HOSTS = []
 

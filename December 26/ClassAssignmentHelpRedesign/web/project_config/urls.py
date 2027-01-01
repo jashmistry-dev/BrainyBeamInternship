@@ -14,11 +14,29 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
-from django.urls import path
 from apps.content import views
+from django.contrib import admin
+from django.urls import path, include
 
 urlpatterns = [
+    # Django Admin
     path('admin/', admin.site.urls),
-    path('', views.home, name='home'),
+
+    # Public Website
+    path('', include('apps.content.urls')),
+
+    # Customer Panel
+    path('accounts/', include('apps.customers.urls')),
+
+    # Assignment Orders
+    path('orders/', include('apps.orders.urls')),
+
+    # Admin Dashboard
+    path('dashboard/', include('apps.admin_dashboard.urls')),
+
+    # Payments
+    path('payments/', include('apps.payments.urls')),
+
+    # Contact Enquiries
+    path('enquiries/', include('apps.enquiries.urls')),
 ]
