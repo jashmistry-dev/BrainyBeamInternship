@@ -1,3 +1,11 @@
+:root {
+    --primary: #2563eb;
+    --dark: #172554;
+    --text: #334155;
+    --light: #f1f5f9;
+    --white: #ffffff;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -6,40 +14,226 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f8fafc;
-    color: #1e293b;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
 }
 
-header {
-    background: #1e3a8a;
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Header */
+.site-header {
+    padding: 22px 0;
+    background: var(--dark);
+    color: var(--white);
+}
+
+.site-brand {
     color: white;
-    padding: 20px 40px;
-}
-
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-nav a {
-    color: white;
+    font-size: 25px;
+    font-weight: bold;
     text-decoration: none;
 }
 
-main {
-    padding: 60px 40px;
-    min-height: 70vh;
+.site-tagline {
+    color: #cbd5e1;
 }
 
-.hero {
+/* Navigation */
+.site-navbar {
+    background: white;
+    padding: 16px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.site-navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links,
+.account-links,
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.site-navbar a,
+.footer-links a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.site-navbar a:hover,
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+/* Main sections */
+.main-content {
+    padding: 35px 5%;
+}
+
+.main-content section {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 45px 30px;
+    border-radius: 12px;
+}
+
+.main-content h2 {
+    margin-bottom: 18px;
+    color: var(--dark);
+}
+
+/* Hero */
+.hero-section {
     text-align: center;
-    line-height: 2;
+    background: var(--dark);
+    color: white;
+    padding: 80px 30px !important;
 }
 
-footer {
-    background: #1e293b;
+.hero-section h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-section p {
+    color: #cbd5e1;
+    margin-bottom: 28px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--dark);
+}
+
+/* Services */
+.services-section {
+    background: var(--light);
+}
+
+.service-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.service-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+/* Benefits and process */
+.benefits-section,
+.process-section {
+    background: var(--light);
+}
+
+.benefits-section li,
+.process-section li {
+    margin: 10px 0 10px 25px;
+}
+
+/* Pricing and contact */
+.pricing-section,
+.contact-section {
+    text-align: center;
+    background: #dbeafe;
+}
+
+.pricing-section a,
+.contact-section a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+/* FAQs */
+.faq-section details {
+    padding: 15px;
+    margin: 12px 0;
+    background: var(--light);
+    border-radius: 6px;
+}
+
+.faq-section summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Footer */
+.site-footer {
+    background: var(--dark);
     color: white;
     text-align: center;
-    padding: 20px;
-}tree .\static /F
+    padding: 30px 0;
+}
+
+.site-footer .footer-links {
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.site-footer .footer-links a {
+    color: white;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .site-navbar .container {
+        flex-direction: column;
+    }
+
+    .nav-links,
+    .account-links {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .service-list {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 15px 4%;
+    }
+
+    .main-content section {
+        padding: 30px 20px;
+        margin: 25px auto;
+    }
+}

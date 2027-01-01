@@ -4,26 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}Class Assignment Help{% endblock %}</title>
+
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
 
-    <header>
-        <nav>
-            <h2>Class Assignment Help</h2>
-            <a href="{% url 'content:home' %}">Home</a>
-        </nav>
-    </header>
+    {% include 'includes/header.html' %}
 
-    <main>
+    {% include 'includes/navbar.html' %}
+
+    <main class="main-content">
         {% block content %}
         {% endblock %}
     </main>
 
-    <footer>
-        <p>&copy; 2026 Class Assignment Help. All rights reserved.</p>
-    </footer>
+    {% include 'includes/footer.html' %}
 
 </body>
 </html>
