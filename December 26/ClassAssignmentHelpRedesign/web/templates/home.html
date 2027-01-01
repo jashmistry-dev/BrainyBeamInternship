@@ -4,20 +4,118 @@
 
 {% block content %}
 
-<section class="hero">
-    <h1>Welcome to Class Assignment Help</h1>
+<!-- 1. Hero Banner -->
+<section class="hero-section">
+    <h1>Get Expert Support for Your Academic Assignments</h1>
 
     <p>
-        Your trusted platform for academic assignment
-        assistance and learning support.
+        Your trusted platform for academic assistance,
+        assignment guidance and learning support.
     </p>
 
-    <h3>Our Services</h3>
+    <a href="{% url 'orders:home' %}" class="btn-primary">
+        Submit Assignment
+    </a>
+
+    <a href="{% url 'customers:register' %}" class="btn-secondary">
+        Get Started
+    </a>
+</section>
+
+<!-- 2. Introduction -->
+<section class="intro-section">
+    <h2>Welcome to Class Assignment Help</h2>
 
     <p>
-        Get organized academic support, manage your
-        assignments, and track your requests easily.
+        We aim to make academic work easier by providing
+        organized assignment assistance and learning support.
+        Our platform helps students submit requests and manage
+        their assignment requirements.
     </p>
+</section>
+
+<!-- 3. Services -->
+<section id="services" class="services-section">
+    <h2>Our Services</h2>
+
+    <div class="service-list">
+        <article class="service-card">
+            <h3>Assignment Guidance</h3>
+            <p>Get structured guidance for your academic assignments.</p>
+        </article>
+
+        <article class="service-card">
+            <h3>Research Assistance</h3>
+            <p>Get help organizing research and assignment content.</p>
+        </article>
+
+        <article class="service-card">
+            <h3>Editing and Formatting</h3>
+            <p>Improve the organization and presentation of your work.</p>
+        </article>
+    </div>
+</section>
+
+<!-- 4. Benefits -->
+<section id="benefits" class="benefits-section">
+    <h2>Why Choose Us?</h2>
+
+    <ul>
+        <li>Simple assignment submission process</li>
+        <li>Organized customer support</li>
+        <li>Clear communication</li>
+        <li>Easy request tracking</li>
+    </ul>
+</section>
+
+<!-- 5. Process -->
+<section id="process" class="process-section">
+    <h2>How It Works</h2>
+
+    <ol>
+        <li>Register for an account.</li>
+        <li>Submit your assignment requirements.</li>
+        <li>Review the service and pricing details.</li>
+        <li>Track your request.</li>
+    </ol>
+</section>
+
+<!-- 6. Pricing CTA -->
+<section id="pricing" class="pricing-section">
+    <h2>Looking for Assignment Assistance?</h2>
+
+    <p>Explore your requirements and request pricing information.</p>
+
+    <a href="{% url 'orders:home' %}">Request Pricing</a>
+</section>
+
+<!-- 7. FAQs Preview -->
+<section id="faqs" class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <details>
+        <summary>How can I submit an assignment?</summary>
+        <p>Register or log in and use the assignment submission option.</p>
+    </details>
+
+    <details>
+        <summary>How can I contact the team?</summary>
+        <p>Visit our contact and enquiries section to submit your query.</p>
+    </details>
+
+    <details>
+        <summary>How can I check pricing?</summary>
+        <p>Submit your requirements to request pricing information.</p>
+    </details>
+</section>
+
+<!-- 8. Contact CTA -->
+<section id="contact" class="contact-section">
+    <h2>Have Questions?</h2>
+
+    <p>Get in touch with us for further information.</p>
+
+    <a href="{% url 'enquiries:home' %}">Contact Us</a>
 </section>
 
 {% endblock %}
